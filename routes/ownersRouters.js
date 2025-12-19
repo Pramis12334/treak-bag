@@ -8,8 +8,12 @@ router.get('/',function(req,res){
 });
 if(process.env.NODE_ENV === "development"){
 router.post('/create',async function(req,res){
-    let{fullname,email,password}=req.body;
-    let owner =await ownermodel.find();
+    if (!req.body) return res.status(400).send({ error: 'Request body is missing' });
+    const { fullname, email, password } = req.body;
+    if (!fullname || !email || !password)
+      return res.status(400).send({ error: 'fullname, email and password are required' });
+
+    let owner = await ownermodel.find();
     if(owner.length>0){
         return res
         .status(400)
