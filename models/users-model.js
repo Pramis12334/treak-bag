@@ -1,7 +1,5 @@
 const mongoose=require('mongoose');
 
-mongoose.connect('mongodb://127.0.0.1:27017/treak-bag');
-
 const userSchema=mongoose.Schema({
 fullname:{
     type:String,
@@ -11,13 +9,16 @@ fullname:{
 },
 email:String,
 password:String,
-products:{
+cart:{
 type:Array,
 default:[]
 },
-gstin: String ,
-picture: String,
-
+orders:{
+type:Array,
+default:[]
+},
+contact: Number ,
+picture:    String
 });
 
 module.exports = mongoose.model('user', userSchema);

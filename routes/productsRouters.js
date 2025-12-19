@@ -1,4 +1,5 @@
 const express=require('express');
+const productmodel=require('../models/product-model');
 
 const router=express.Router();
 

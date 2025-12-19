@@ -1,7 +1,5 @@
 const express=require('express');
 const ownermodel=require('../models/owner-model');
-const productmodel=require('../models/product-model');
-const usermodel=require('../models/user-model');
 
 const router=express.Router();
 

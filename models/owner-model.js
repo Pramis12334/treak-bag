@@ -9,19 +9,12 @@ fullname:{
 },
 email:String,
 password:String,
-cart:{
+products:{
 type:Array,
 default:[]
 },
-orders:{
-type:Array,
-default:[]
-},
-isadmin:{
-type:Boolean,
-},
-contact: Number ,
-picture:    String,
+gstin: String ,
+picture: String,
 
 });
 
