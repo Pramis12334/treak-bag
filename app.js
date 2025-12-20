@@ -1,3 +1,5 @@
+
+
 const cookieParser = require('cookie-parser');
 const express=require('express');
 const app= express();
@@ -10,6 +12,8 @@ const expressSession=require('express-session');
 const flash=require('connect-flash');
 
 const db=require('./config/mongoose-connection');
+
+require('dotenv').config();
 
 // Middleware to parse JSON bodies
 app.use(cookieParser());
@@ -24,11 +28,9 @@ app.use(expressSession({
 app.use(flash());
 app.set('view engine', 'ejs');
 
-require('dotenv').config();
-
-app.use("/owners",ownersRouter);
-app.use("/users",usersRouter);
-app.use("/products",productsRouter);
-app.use("/index",indexRouter);
+app.use("/owners", ownersRouter);
+app.use("/users", usersRouter);
+app.use("/products", productsRouter);
+app.use("/", indexRouter);
 
 app.listen(3000);

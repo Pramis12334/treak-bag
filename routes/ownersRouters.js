@@ -3,9 +3,6 @@ const ownermodel=require('../models/owner-model');
 
 const router=express.Router();
 
-router.get('/',function(req,res){
-    res.send("Owners Router Working");
-});
 if(process.env.NODE_ENV === "development"){
 router.post('/create',async function(req,res){
     if (!req.body) return res.status(400).send({ error: 'Request body is missing' });
@@ -29,6 +26,11 @@ router.post('/create',async function(req,res){
     }
 });
 }
+
+router.get('/admin',function(req, res){
+   
+    res.render("createproducts", { success: req.flash('success')});
+});
 
 
 

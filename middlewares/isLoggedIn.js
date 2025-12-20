@@ -1,14 +1,15 @@
 const jwt=require('jsonwebtoken');
 const usermodel=require('../models/users-model');
+const cookieParser=require('cookie-parser');
 
 module.exports= async function (req, res, next){
     if (!req.cookies.token) {
         req.flash('error', 'You must be logged in to access this page');
-        return res.redirect('/login');
+        return res.redirect('/');
     }
     try {
-        let decoded = jwt.verify(req.cookies.token, process.env.JWT_SECRET);
-        let user= await usermodel
+        let decoded = jwt.verify(req.cookies.token, process.env.JWT_KEY);
+        let user = await usermodel
         .findOne({email: decoded.email })
         .select("-password");
         req.user = user;

@@ -24,7 +24,7 @@ module.exports.registerUser = async function (req, res) {
         let user = await usersmodel.create({ fullname, email, password: hash });
           let token = generateToken(user);
         res.cookie('token', token);
-        res.status(201).send("User Registered Successfully");
+        res.redirect("/");
         });
       
         });
@@ -39,7 +39,7 @@ module.exports.registerUser = async function (req, res) {
 
 module.exports.loginUser = async function (req, res) {
     try {
-let { email, password } = req.body;
+let {email, password} = req.body;
         if (!req.body) return res.status(400).send({ error: 'Request body is missing' });
         if (!email || !password)
             return res.status(400).send({ error: 'email and password are required' });
@@ -48,10 +48,10 @@ let { email, password } = req.body;
             return res.status(400).send({ error: 'Invalid email or password' });
         }
         bcrypt.compare(password, user.password, function (err, result) {
-            if (result === true) {
+            if (result) {
                 let token = generateToken(user);
                 res.cookie('token', token);
-                res.status(200).send("User Logged In Successfully");
+                res.redirect("/shop");
             } else {
                 return res.status(400).send({ error: 'Invalid email or password' });
             }
@@ -61,4 +61,9 @@ let { email, password } = req.body;
         res.status(500).send({ error: 'Internal server error' });
     }
 
+}
+
+module.exports.logoutUser = function (req, res) {
+    res.clearCookie('token');
+    res.redirect('/');
 }
