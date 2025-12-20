@@ -36,7 +36,8 @@ router.get('/addtocart/:id', isLoggedIn, async (req, res)=>{
 router.get('/cart', isLoggedIn, async (req, res) => {
     try {
         let user = await usermodel.findOne({ email: req.user.email }).populate('cart');
-        res.render("cart", { user });
+        const Totalamt = (Number(user.cart[0].price)+ 20 + Number(user.cart[0].discount));
+        res.render("cart", { user, Totalamt });
     } catch (err) {
         console.log(err.message);
         req.flash('error', 'Error loading cart');
